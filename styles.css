@@ -93,7 +93,7 @@ img {
 
 .header-inner {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: max-content 1fr auto;
   gap: 24px;
   align-items: center;
   padding: 18px 0;
@@ -1374,3 +1374,35 @@ body.nav-open {
   font-weight: 700;
 }
 
+
+/* Desktop header: keep logo, contact buttons and nav on one line without overlap */
+@media (min-width: 901px) {
+  .site-header .container {
+    width: min(1280px, 96%);
+  }
+  .header-inner {
+    gap: 16px;
+  }
+  .site-nav {
+    gap: 2px;
+  }
+  .site-nav a {
+    padding: 8px 12px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1360px) {
+  .header-actions .whatsapp-btn span {
+    display: none;
+  }
+  .header-actions .whatsapp-btn {
+    padding: 10px 12px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1149px) {
+  /* "Call Now" stays in the nav; drop the phone pill so nothing overflows */
+  .header-actions .header-phone {
+    display: none;
+  }
+}

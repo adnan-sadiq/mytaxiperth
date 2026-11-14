@@ -1,0 +1,26 @@
+name: Uptime check
+
+# Fails (and GitHub emails the repo owner) if the live site or robots.txt
+# stops returning 200. In Aug 2026 robots.txt was unreachable for weeks and
+# Google dropped the site from search; this catches that within the hour.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check site and robots.txt
+        run: |
+          fail=0
+          for url in \
+            https://www.mytaxiperth.au/ \
+            https://www.mytaxiperth.au/robots.txt \
+            https://www.mytaxiperth.au/sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --retry 2 --retry-delay 10 "$url")
+            echo "$url -> $code"
+            [ "$code" = "200" ] || fail=1
+          done
+          exit $fail
